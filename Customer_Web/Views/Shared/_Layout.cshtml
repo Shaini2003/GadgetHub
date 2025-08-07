@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - The Gadget Hub</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.85)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            color: #E5E7EB;
+            margin: 0;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #3B82F6, #9333EA);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 0.5rem 1rem; /* Reduced padding */
+            border-radius: 0 0 10px 10px; /* Reduced border radius */
+            transition: transform 0.3s ease;
+        }
+
+            .navbar:hover {
+                transform: translateY(-2px);
+            }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.2rem; /* Reduced font size */
+            color: #ffffff;
+            background: linear-gradient(45deg, #F59E0B, #6EE7B7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+
+            .navbar-brand:hover {
+                transform: scale(1.05); /* Reduced scale effect */
+            }
+
+        .nav-link {
+            color: #D1D5DB !important;
+            font-weight: 500;
+            font-size: 0.95rem; /* Reduced font size */
+            margin: 0 0.8rem; /* Reduced margin */
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: #F59E0B !important;
+                transform: translateY(-2px);
+            }
+
+        .navbar-toggler {
+            border: none;
+            background: #ffffff;
+            border-radius: 5px;
+            padding: 0.25rem 0.5rem; /* Reduced padding */
+        }
+
+        .body-content {
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 100px); /* Adjusted for smaller navbar */
+        }
+
+        footer {
+            background: linear-gradient(90deg, #3B82F6, #9333EA);
+            color: #ffffff;
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 10px 10px 0 0; /* Reduced border radius */
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2); /* Reduced shadow */
+            margin-top: auto;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+            footer p {
+                margin: 0;
+                font-size: 0.85rem; /* Reduced font size */
+            }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark">
+        <div class="container">
+            @Html.ActionLink("The Gadget Hub", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Home", "Dashboard", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("About", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - The Gadget Hub</p>
+        </footer>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

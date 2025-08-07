@@ -1,0 +1,161 @@
+﻿@model IEnumerable<AdminClient.Models.OrderItem>
+
+@{
+    ViewBag.Title = "Order Item Management";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - The Gadget Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #2a2a4e);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #e0e0e0;
+        }
+
+        .container {
+            padding: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .table-container {
+            background: rgba(30, 30, 47, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            padding: 1.5rem;
+        }
+
+        .table {
+            margin-bottom: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+            .table th {
+                background: linear-gradient(90deg, #6366f1, #a855f7);
+                color: #ffffff;
+                font-weight: 600;
+                padding: 1.2rem;
+                text-align: center;
+                border: none;
+                font-size: 0.95rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .table td {
+                padding: 1.2rem;
+                vertical-align: middle;
+                color: black;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                font-size: 0.95rem;
+            }
+
+            .table tr {
+                transition: background 0.3s ease;
+            }
+
+                .table tr:hover {
+                    background: rgba(99, 102, 241, 0.15);
+                }
+
+        .action-links a {
+            color: #a5b4fc;
+            text-decoration: none;
+            margin: 0 6px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+            .action-links a:hover {
+                color: #e9d5ff;
+                text-decoration: underline;
+            }
+
+            .action-links a i {
+                margin-right: 6px;
+            }
+
+        .status-cell {
+            font-weight: 500;
+        }
+
+        .status-pending {
+            color: #f59e0b;
+        }
+
+        .status-shipped {
+            color: #22c55e;
+        }
+
+        .status-cancelled {
+            color: #ef4444;
+        }
+
+        .status-delivered {
+            color: #a5b4fc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Order Item Management</h2>
+
+        <div class="table-container">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-shopping-cart me-2"></i>@Html.DisplayNameFor(model => model.OrderId)</th>
+                        <th><i class="fas fa-box me-2"></i>@Html.DisplayNameFor(model => model.ProductId)</th>
+                        <th><i class="fas fa-hashtag me-2"></i>@Html.DisplayNameFor(model => model.Quantity)</th>
+                        <th><i class="fas fa-info-circle me-2"></i>@Html.DisplayNameFor(model => model.Status)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.OrderId)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ProductId)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                            <td class="status-cell status-@item.Status.ToLower()">
+                                @Html.DisplayFor(modelItem => item.Status)
+                            </td>
+                            <td class="action-links">
+                                <a href="@Url.Action("Details", new { id = item.OrderItemId })"><i class="fas fa-info-circle"></i>Details</a> |
+                                <a href="@Url.Action("Edit", new { id = item.OrderItemId })"><i class="fas fa-edit"></i>Edit</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gadget Hub - Innovate Your World</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="/css/site.css" rel="stylesheet">
+    <style>
+        /* New Color Theme and Styling */
+        .navbar {
+            background: #2C5282; /* Slate Blue */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            font-family: 'Roboto', sans-serif;
+        }
+        .navbar a {
+            color: #E2E8F0;
+            transition: color 0.3s ease, transform 0.2s;
+        }
+        .navbar a:hover {
+            color: #68D391; /* Green Accent */
+            transform: scale(1.1);
+        }
+        .login-btn {
+            background: #ED8936; /* Orange */
+            color: #1A202C;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .login-btn:hover {
+            background: #DD6B20; /* Darker Orange */
+            transform: translateY(-2px);
+        }
+        .hero {
+            background: linear-gradient(rgba(44, 82, 130, 0.75), rgba(44, 82, 130, 0.75)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #E2E8F0;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            animation: slideIn 1.5s ease-out;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
+        }
+        .category-card {
+            background: linear-gradient(145deg, #ED8936, #2C5282); /* Orange to Slate Blue */
+            color: #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s, box-shadow 0.4s;
+            overflow: hidden;
+        }
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        .category-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            opacity: 0.85;
+            transition: opacity 0.4s, transform 0.4s;
+        }
+        .category-card:hover img {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        .about-section {
+            background: #EDF2F7; /* Light Slate */
+            padding: 70px 20px;
+            font-family: 'Open Sans', sans-serif;
+            color: #010101;
+        }
+        .about-image {
+            position: relative;
+        }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 82, 130, 0.25);
+            border-radius: 10px;
+        }
+        .blog-section {
+            background: #FFFFFF;
+            padding: 70px 20px;
+            color: #010101;
+        }
+        .testimonial-section {
+            background: #ED8936; /* Orange */
+            color: #1A202C;
+            padding: 70px 20px;
+        }
+        .contact-section {
+            background: linear-gradient(rgba(44, 82, 130, 0.85), rgba(237, 137, 54, 0.85)), url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #010101;
+            padding: 70px 20px;
+        }
+        .contact-form input, .contact-form textarea {
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            color: #010101;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            background: rgba(255, 255, 255, 0.35);
+            border-color: #68D391;
+            outline: none;
+        }
+        .newsletter-form input {
+            background: #E2E8F0;
+            border: 1px solid #CBD5E0;
+            border-radius: 6px 0 0 6px;
+            padding: 12px;
+            color: #1A202C;
+        }
+        .newsletter-form button {
+            background: #68D391; /* Green */
+            color: #1A202C;
+            border-radius: 0 6px 6px 0;
+            transition: background 0.3s;
+        }
+        .newsletter-form button:hover {
+            background: #48BB78; /* Darker Green */
+        }
+        .footer {
+            background: #2C5282; /* Slate Blue */
+            color: #E2E8F0;
+            padding: 50px 20px;
+            text-align: center;
+            font-family: 'Roboto', sans-serif;
+        }
+        .footer a {
+            color: #68D391; /* Green */
+        }
+        .footer a:hover {
+            color: #48BB78; /* Darker Green */
+        }
+        
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Navigation Bar -->
+    <nav class="navbar fixed top-0 left-0 w-full z-10">
+        <div class="max-w-6xl mx-auto px-4 py-5 flex justify-between items-center">
+
+            <div class="flex items-center space-x-8">
+                <a class="text-2xl font-bold text-white">The Gadget Hub</a>
+                <a href="#home" class="hover:text-green-400">Home</a>
+                <a href="#about" class="hover:text-green-400">About Us</a>
+                <a href="#products" class="hover:text-green-400">Products</a>
+                <a href="#blog" class="hover:text-green-400">Blog</a>
+                <a href="#contact" class="hover:text-green-400">Contact Us</a>
+                <a href="@Url.Action("Login", "Home")" class="login-btn">Sign In</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Innovate Your World</h1>
+        <p class="mt-4 text-lg text-gray-200 max-w-2xl mx-auto">Dive into the future with cutting-edge smartphones, laptops, and accessories at The Gadget Hub. Transform your lifestyle with technology!</p>
+
+    </section>
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-semibold mb-6 text-[#1A202C]">About The Gadget Hub</h2>
+            <p class="text-[#010101] mb-6">Established in 2020, The Gadget Hub is your premier destination for innovative technology. We aim to inspire and empower with gadgets that elevate your daily life, from smart devices to eco-friendly tech solutions.</p>
+            <p class="text-[#010101] mb-6">Our dedicated team ensures top-quality products and outstanding support. Committed to sustainability, we offer environmentally conscious products and packaging. Become part of our tech-savvy community!</p>
+            <div class="mt-8 about-image">
+                <img src="https://img.freepik.com/free-photo/silhouette-confident-businesspeople_1098-1768.jpg" alt="Our Team" class="mx-auto rounded-lg shadow-lg max-w-md">
+            </div>
+        </div>
+    </section>
+    <!-- Product Categories Section -->
+    <section id="products" class="py-16 bg-[#FFFFFF]">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-semibold mb-8 text-center text-[#1A202C]">Browse Our Collections</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="category-card p-6 text-center">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqlnMMzBfmltHwXLoH3CX56MYr9DSi3mdI6Q&s" alt="Smartphones" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="text-xl font-medium mt-4">Smartphones</h3>
+                        <p class="mt-2">Explore cutting-edge smartphones with 5G, stunning cameras, and sleek designs for ultimate connectivity.</p>
+
+                    </div>
+                </div>
+                <div class="category-card p-6 text-center">
+                    <img src="https://media.product.which.co.uk/prod/images/ar_2to1_1500x750/22a475e555d7-best-laptop-deals.jpg" alt="Laptops" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="text-xl font-medium mt-4">Laptops</h3>
+                        <p class="mt-2">Powerful laptops for work, gaming, and creativity, equipped with advanced processors and vibrant displays.</p>
+
+                    </div>
+                </div>
+                <div class="category-card p-6 text-center">
+                    <img src="https://as2.ae/wp-content/uploads/2024/10/Gadgets-Examples.webp" alt="Accessories" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="text-xl font-medium mt-4">Accessories</h3>
+                        <p class="mt-2">Upgrade your tech with premium accessories like wireless earbuds, chargers, and smartwatches.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Blog/Updates Section -->
+    <section id="blog" class="blog-section">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-semibold mb-8 text-center text-[#1A202C]">Tech Insights & Updates</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Tech Trends" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy">
+                    <h3 class="text-xl font-medium text-[#1A202C]">Tech Innovations for 2025</h3>
+                    <p class="text-[#4A5568] mt-2">Uncover the latest trends shaping technology, from AI advancements to flexible screens.</p>
+
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <img src="https://cdn.prod.website-files.com/637f32081b68888e6d1bdd50/6464239aac0254191df667ba_Screenshot%202023-05-17%20at%2010.45.09%20am.png" alt="Gadget Guide" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy">
+                    <h3 class="text-xl font-medium text-[#1A202C]">Complete Gadget Selection Guide</h3>
+                    <p class="text-[#4A5568] mt-2">Expert tips to pick the ideal gadget for your lifestyle and budget.</p>
+
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <img src="https://lakeshoreliving.com/wp-content/uploads/2019/09/smart-technology.jpg" alt="Smart Home" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy">
+                    <h3 class="text-xl font-medium text-[#1A202C]">Crafting a Smart Home</h3>
+                    <p class="text-[#4A5568] mt-2">Guide to building a connected home with the latest smart technology.</p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section bg-gradient-to-r from-gray-900 to-gray-800 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-extrabold mb-8 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">Get in Touch</h2>
+            <p class="mb-10 text-lg text-gray-300 max-w-2xl mx-auto">Have questions or need assistance? Reach out to us for expert support and tailored tech solutions!</p>
+            <form class="max-w-xl mx-auto contact-form space-y-6 bg-gray-800 p-8 rounded-xl shadow-2xl">
+                <div class="relative">
+                    <input type="text" placeholder="Your Full Name" class="w-full p-4 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-400 transition duration-300" required aria-label="Full Name">
+                </div>
+                <div class="relative">
+                    <input type="email" placeholder="Your Email Address" class="w-full p-4 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-400 transition duration-300" required aria-label="Email Address">
+                </div>
+                <div class="relative">
+                    <textarea placeholder="Your Message" class="w-full p-4 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 placeholder-gray-400 h-40 resize-none transition duration-300" required aria-label="Message"></textarea>
+                </div>
+                <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">Send Message</button>
+            </form>
+            <div class="mt-12 space-y-6">
+                <p class="text-gray-300 text-lg">Email: <a href="mailto:support@gadgethub.com" class="text-green-400 hover:text-green-300 transition duration-300">support@gadgethub.com</a></p>
+                <p class="text-gray-300 text-lg">Phone: <a href="tel:+1800TECHHUB" class="text-green-400 hover:text-green-300 transition duration-300">+1-800-TECHHUB</a></p>
+                <p class="text-gray-300 text-lg">Address: 456 Innovation Drive, Tech City</p>
+                <div class="flex justify-center space-x-6 mt-6">
+                    <a href="https://facebook.com" target="_blank" class="text-gray-400 hover:text-green-400 transition duration-300">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="text-gray-400 hover:text-green-400 transition duration-300">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="text-gray-400 hover:text-green-400 transition duration-300">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-green-400 transition duration-300">
+                        <i class="fab fa-linkedin-in text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="max-w-6xl mx-auto px-4">
+            <p>&copy; 2025 The Gadget Hub. All rights reserved.</p>
+            <div class="mt-4 flex justify-center space-x-6">
+                <a href="#" class="hover:text-[#48BB78]">Privacy Policy</a>
+                <a href="#" class="hover:text-[#48BB78]">Terms of Service</a>
+                <a href="#contact" class="hover:text-[#48BB78]">Contact Us</a>
+            </div>
+            <p class="mt-4">Current Time: <span id="currentTime"></span></p>
+        </div>
+    </footer>
+    <script src="/js/site.js"></script>
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+﻿@model Customer_Web.Models.Notification
+
+@{
+    ViewBag.Title = "Notification Details";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - The Gadget Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.85)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            font-family: 'Roboto', sans-serif;
+            color: #E5E7EB;
+            padding: 20px 0;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #3B82F6, #9333EA);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 10px;
+            margin: 10px 20px;
+            transition: transform 0.3s ease;
+        }
+
+            .navbar:hover {
+                transform: translateY(-2px);
+            }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #ffffff;
+            background: linear-gradient(45deg, #F59E0B, #6EE7B7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+
+            .navbar-brand:hover {
+                transform: scale(1.03);
+            }
+
+        .nav-link {
+            color: #D1D5DB !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: #F59E0B !important;
+                transform: translateY(-1px);
+            }
+
+        .navbar-toggler {
+            border: none;
+            background: #ffffff;
+            border-radius: 5px;
+            padding: 0.2rem 0.4rem;
+        }
+
+        .card-container {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .card-container:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #1F2937;
+            background: linear-gradient(45deg, #6EE7B7, #9333EA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .dl-horizontal dt {
+            font-weight: 600;
+            color: #4B5563;
+            width: 120px;
+        }
+
+        .dl-horizontal dd {
+            margin-left: 130px;
+            margin-bottom: 10px;
+            color: #1F2937;
+        }
+
+        .btn-modern {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+        }
+
+            .btn-modern:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            }
+
+        .btn-outline-secondary {
+            border-color: #9333EA;
+            color: #9333EA;
+        }
+
+            .btn-outline-secondary:hover {
+                background: #9333EA;
+                color: #ffffff;
+            }
+
+        .action-links a {
+            margin-right: 0.5rem;
+        }
+
+        .status-badge {
+            font-size: 0.9em;
+            padding: 5px 10px;
+            border-radius: 12px;
+        }
+
+        .status-unread {
+            background-color: #F59E0B;
+            color: #ffffff;
+        }
+
+        .status-read {
+            background-color: #6B7280;
+            color: #ffffff;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #1F2937;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">The Gadget Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Order")">My Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="@Url.Action("Index", "Notification")">Notifications</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Home")">Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="card-container">
+            <h2>Notification Details</h2>
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Notification #@Model.NotificationId</h4>
+                    <hr />
+                    <dl class="dl-horizontal">
+                        <dt>@Html.DisplayNameFor(model => model.Title)</dt>
+                        <dd>@Html.DisplayFor(model => model.Title)</dd>
+                        <dt>@Html.DisplayNameFor(model => model.Message)</dt>
+                        <dd>@Html.DisplayFor(model => model.Message)</dd>
+                        <dt>@Html.DisplayNameFor(model => model.CreatedAt)</dt>
+                        <dd>@Html.DisplayFor(model => model.CreatedAt)</dd>
+                        <dt>@Html.DisplayNameFor(model => model.IsRead)</dt>
+                        <dd>
+                            @{
+                                string statusClass = Model.IsRead ? "status-read" : "status-unread";
+                            }
+                            <span class="status-badge @statusClass">@(Model.IsRead ? "Read" : "Unread")</span>
+                        </dd>
+                        <dt>@Html.DisplayNameFor(model => model.CustomerId)</dt>
+                        <dd>@Html.DisplayFor(model => model.CustomerId)</dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="action-links mt-3">
+                <a href="@Url.Action("Index", "Notification")" class="btn btn-outline-secondary btn-sm btn-modern">Return to Notifications</a>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+</body>
+</html>

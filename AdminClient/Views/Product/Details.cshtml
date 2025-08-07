@@ -1,0 +1,202 @@
+﻿@model AdminClient.Models.Product
+
+@{
+    ViewBag.Title = "Product Details";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - The Gadget Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1e2f, #2a2a4e);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #e0e0e0;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            padding: 0.75rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+            font-size: 1.4rem;
+        }
+
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+        }
+
+            .nav-link:hover {
+                color: #e9d5ff !important;
+                transform: translateY(-1px);
+            }
+
+            .nav-link i {
+                margin-right: 8px;
+            }
+
+        .details-container {
+            background: rgba(30, 30, 47, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            max-width: 650px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        h4 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #a5b4fc;
+            margin-bottom: 1.2rem;
+        }
+
+        .dl-horizontal dt {
+            font-weight: 600;
+            color: #d1d5db;
+            font-size: 1.1rem;
+            padding: 0.85rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+            .dl-horizontal dt i {
+                margin-right: 12px;
+                color: #a5b4fc;
+                transition: color 0.3s ease;
+            }
+
+        .dl-horizontal dd {
+            color: #e0e0e0;
+            font-size: 1rem;
+            padding: 0.85rem 0;
+            margin-bottom: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .description-field {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .image-preview {
+            max-width: 120px;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .action-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+            .action-links a {
+                background: linear-gradient(90deg, #6366f1, #a855f7);
+                border: none;
+                border-radius: 12px;
+                padding: 12px 24px;
+                font-weight: 600;
+                color: #ffffff;
+                text-decoration: none;
+                transition: all 0.3s ease;
+                display: inline-flex;
+                align-items: center;
+                box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            }
+
+                .action-links a:hover {
+                    background: linear-gradient(90deg, #4f46e5, #9333ea);
+                    transform: translateY(-3px);
+                    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+                    color: #ffffff;
+                }
+
+                .action-links a i {
+                    margin-right: 10px;
+                }
+
+        hr {
+            border-top: 2px solid rgba(99, 102, 241, 0.3);
+            margin: 1.8rem 0;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="details-container">
+        <h2>Product Details</h2>
+        <h4>Product Information</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt><i class="fas fa-tag"></i> @Html.DisplayNameFor(model => model.Name)</dt>
+            <dd>@Html.DisplayFor(model => model.Name)</dd>
+
+            <dt><i class="fas fa-align-left"></i> @Html.DisplayNameFor(model => model.Description)</dt>
+            <dd class="description-field">@Html.DisplayFor(model => model.Description)</dd>
+
+            <dt><i class="fas fa-dollar-sign"></i> @Html.DisplayNameFor(model => model.Price)</dt>
+            <dd>@Html.DisplayFor(model => model.Price)</dd>
+
+            <dt><i class="fas fa-list"></i> @Html.DisplayNameFor(model => model.Category)</dt>
+            <dd>@Html.DisplayFor(model => model.Category)</dd>
+
+            <dt><i class="fas fa-image"></i> @Html.DisplayNameFor(model => model.ImageUrl)</dt>
+            <dd>
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="Product Image" class="image-preview" onerror="this.style.display='none';" />
+                    <br />
+                    @Html.DisplayFor(model => model.ImageUrl)
+                }
+                else
+                {
+                    <span>No image available</span>
+                }
+            </dd>
+        </dl>
+        <div class="action-links">
+            <a href="@Url.Action("Edit", new { id = Model.ProductId })"><i class="fas fa-edit"></i> Edit</a>
+            <a href="@Url.Action("Index")"><i class="fas fa-list"></i> Back to List</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

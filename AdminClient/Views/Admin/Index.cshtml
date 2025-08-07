@@ -1,0 +1,193 @@
+﻿@model IEnumerable<AdminClient.Models.Admin>
+
+@{
+    ViewBag.Title = "Admin Management";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - The Gadget Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+        }
+
+        .create-btn {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .create-btn:hover {
+            background: linear-gradient(90deg, #ff8e53, #ff6b6b);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+            color: white;
+            text-decoration: none;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .admin-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .admin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        .admin-info {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .admin-info p {
+            margin: 0;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .admin-info p strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .admin-info .password {
+            font-family: monospace;
+            color: #777;
+            background: #f8f9fa;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn.edit {
+            background: #6e8efb;
+            color: white;
+        }
+
+        .action-btn.details {
+            background: #28a745;
+            color: white;
+        }
+
+        .action-btn.delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Admin Management</h1>
+            <p>Manage your admin accounts with ease</p>
+        </div>
+        <div class="mb-4 text-center">
+            <a href="@Url.Action("Create")" class="create-btn"><i class="fas fa-plus me-2"></i>Create New Admin</a>
+        </div>
+        <div class="admin-grid">
+            @foreach (var item in Model)
+            {
+                <div class="admin-card">
+                    <h3>@Html.DisplayFor(modelItem => item.Name)</h3>
+                    <div class="admin-info">
+                        <p><strong>Email:</strong> @Html.DisplayFor(modelItem => item.Email)</p>
+                        <p><strong>Username:</strong> @Html.DisplayFor(modelItem => item.Username)</p>
+                        <p><strong>Password:</strong> <span class="password">@Html.DisplayFor(modelItem => item.Password)</span></p>
+                        <p><strong>Role:</strong> @Html.DisplayFor(modelItem => item.Role)</p>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="@Url.Action("Edit", new { id = item.AdminId })" class="action-btn edit"><i class="fas fa-edit me-1"></i>Edit</a>
+                        <a href="@Url.Action("Details", new { id = item.AdminId })" class="action-btn details"><i class="fas fa-info-circle me-1"></i>Details</a>
+                        <a href="@Url.Action("Delete", new { id = item.AdminId })" class="action-btn delete"><i class="fas fa-trash-alt me-1"></i>Delete</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
