@@ -15,7 +15,7 @@ Shared: Contains common models and interfaces to reduce code duplication and ens
 
 
 ## Setup Instructions
-Clone the Repository: git clone https://github.com/your-username/the-gadget-hub.git
+Clone the Repository: git clone https://github.com/Shaini2003/GadgetHub.git
 
 
 
