@@ -1,7 +1,7 @@
 # The Gadget Hub - Code Structure
 
 ## Overview
-The Gadget Hub is an e-commerce platform that sells gadgets without maintaining inventory, sourcing products from distributors (TechWorld, ElectroCom, Gadget Central). The system automates order fulfillment by requesting quotations, comparing responses, placing orders, and notifying customers. Built using a Service-Oriented Architecture (SOA) with .NET Core, the project includes independent services, an ASP.NET Core MVC client application, and supporting infrastructure (RabbitMQ, Ocelot API Gateway). This document outlines the code structure to facilitate understanding, development, and maintenance.
+The Gadget Hub is an e-commerce platform that sells gadgets without maintaining inventory, sourcing products from distributors (TechWorld, ElectroCom, Gadget Central). The system automates order fulfillment by requesting quotations, comparing responses, placing orders, and notifying customers. Built using a Service-Oriented Architecture (SOA) with .NET Core, the project includes independent services, an ASP.NET Core MVC client application.
 
 ## Project Structure
 The repository is organized into directories for each service, the client application,Admin application and distributor application shared libraries, tests, and deployment configurations. Below is the detailed 
